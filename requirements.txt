@@ -1,0 +1,23 @@
+# ==============================================================================
+# Dépendances Python pour L'Observatoire du SI de la Librairie Wouri
+# ==============================================================================
+
+# Client HTTP & Parsing Web
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.1.0
+
+# Validation des données & Modèles (Pydantic v2)
+pydantic>=2.6.0
+
+# Gestion des variables d'environnement (.env)
+python-dotenv>=1.0.0
+
+# Automation Web & Rendu JS (Playwright)
+playwright>=1.41.0
+
+# Extraction & Parsing de PDF (Factures)
+pypdf>=4.0.0
+
+# Analyse & Manipulation de données
+pandas>=2.2.0
