@@ -1,0 +1,57 @@
+# 1. Création du fichier .env (remplacez les valeurs par celles de votre fiche.env)
+@"
+# Identifiants Librairie Wouri (issus de votre fiche.env)
+WOURI_BASE_URL=http://127.0.0.1:8000
+WOURI_MATRICULE=VOTRE_MATRICULE
+WOURI_PASSWORD=VOTRE_MOT_DE_PASSE
+WOURI_EMAIL=votre.nom@etudiant.keyce.fr
+
+# User-Agent obligatoire selon le cahier des charges
+USER_AGENT=ObservatoireWouri/1.0 (+VOTRE_MATRICULE; votre.nom@etudiant.keyce.fr)
+
+# Paramètres de politesse et base de données
+WOURI_CRAWL_DELAY=1.1
+DB_PATH=data/observatoire.db
+EXPORT_DIR=data/exports
+
+# Clé API NVD (optionnelle : laisser vide si collecte sans clé à 1 req / 6.5s)
+NVD_API_KEY=
+"@ | Out-File -FilePath ".env" -Encoding utf8
+
+# 2. Création du modèle .env.example (versionnable sans danger dans Git)
+@"
+WOURI_BASE_URL=http://127.0.0.1:8000
+WOURI_MATRICULE=E0000
+WOURI_PASSWORD=entrainement
+WOURI_EMAIL=etudiant@keyce.fr
+USER_AGENT=ObservatoireWouri/1.0 (+E0000; etudiant@keyce.fr)
+WOURI_CRAWL_DELAY=1.1
+DB_PATH=data/observatoire.db
+EXPORT_DIR=data/exports
+NVD_API_KEY=
+"@ | Out-File -FilePath ".env.example" -Encoding utf8
+
+# 3. Création du fichier .gitignore pour bloquer les secrets et fichiers temporaires
+@"
+# Secrets et configuration locale
+.env
+fiche.env
+*.pem
+*.key
+
+# Environnements virtuels et caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Fichiers temporaires et IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Fichiers générés temporaires (PDFs téléchargés)
+data/factures_pdf/
+"@ | Out-File -FilePath ".gitignore" -Encoding utf8
